@@ -13,7 +13,8 @@ const Education = () => {
     },
     {
       degree: "Diploma in Engineering",
-      institution: "Maharashtra State Board of Technical Education (MSBTE)",
+      institution:
+        "Maharashtra State Board of Technical Education (MSBTE)",
       year: "2016 - 2019",
       details:
         "Completed coursework in core engineering subjects with emphasis on technical and analytical skills.",
@@ -23,24 +24,30 @@ const Education = () => {
   return (
     <motion.section
       id="education"
-      initial={{ opacity: 0, x: -50 }}
-      whileInView={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1 }}
       style={{
         padding: "60px 40px",
         backgroundColor: "#ffffff",
+        display: "flex",
+        justifyContent: "flex-start", // aligns content to the left
       }}
     >
-      {/* Left-aligned container */}
-      <Box sx={{ maxWidth: "900px", margin: "0 auto 0 60px" }}>
+      <Box
+        sx={{
+          width: "100%",
+          maxWidth: "700px", // keeps it compact
+          marginLeft: 0, // removes unnecessary left spacing
+          textAlign: "left",
+        }}
+      >
         <Typography
           variant="h4"
-          align="left"
-          gutterBottom
-          style={{
+          sx={{
             color: "#0a66c2",
             fontWeight: "bold",
-            marginBottom: "30px",
+            mb: 3,
           }}
         >
           Education
@@ -50,44 +57,42 @@ const Education = () => {
           {education.map((edu, index) => (
             <Grid item xs={12} key={index}>
               <motion.div
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 150 }}
               >
                 <Card
                   sx={{
                     borderRadius: "16px",
                     boxShadow: "0px 4px 15px rgba(0, 0, 0, 0.1)",
-                    padding: "10px 20px",
                     backgroundColor: "#f9fbff",
-                    maxWidth: "700px",
                   }}
                 >
                   <CardContent>
                     <Typography
                       variant="h6"
-                      style={{
+                      sx={{
                         color: "#0a66c2",
                         fontWeight: "bold",
-                        marginBottom: "5px",
+                        mb: 0.5,
                       }}
                     >
                       {edu.degree}
                     </Typography>
                     <Typography
                       variant="subtitle1"
-                      color="textSecondary"
-                      style={{ marginBottom: "2px" }}
+                      color="text.secondary"
+                      sx={{ mb: 0.5 }}
                     >
                       {edu.institution}
                     </Typography>
                     <Typography
                       variant="body2"
-                      color="textSecondary"
-                      style={{ marginBottom: "10px" }}
+                      color="text.secondary"
+                      sx={{ mb: 1 }}
                     >
                       {edu.year}
                     </Typography>
-                    <Typography variant="body2" style={{ color: "#333" }}>
+                    <Typography variant="body2" sx={{ color: "#333" }}>
                       {edu.details}
                     </Typography>
                   </CardContent>
